@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari + Ire 🧡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@400;600;700&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa:    #F2C4CE;
+    --rosita:  #FAE8EC;
+    --durazno: #F7D9C4;
+    --menta:   #C4E0D8;
+    --lavanda: #D8CEF0;
+    --arena:   #F5EFE6;
+    --tinta:   #3D2C2C;
+    --tinta2:  #6B4F4F;
+    --acento:  #E8879A;
+    --verde:   #7BAF9E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--arena);
+    color: var(--tinta);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Textura de papel */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hearts-row {
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--acento);
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+
+  header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 700;
+    color: var(--tinta);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  header h1 .plus {
+    color: var(--acento);
+    font-size: 80%;
+  }
+
+  header h1 .heart {
+    color: var(--acento);
+    font-size: 60%;
+    display: inline-block;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    56% { transform: scale(1); }
+  }
+
+  .header-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--tinta2);
+    opacity: 0.7;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem auto 0;
+    max-width: 300px;
+  }
+
+  .header-divider::before,
+  .header-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rosa), transparent);
+  }
+
+  .header-divider span {
+    font-size: 0.8rem;
+    color: var(--acento);
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+    margin: 1.5rem auto;
+    max-width: 500px;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    flex: 1;
+    min-width: 70px;
+    background: white;
+    border: 1.5px solid var(--rosa);
+    color: var(--tinta2);
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.7rem 0.3rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(232,135,154,0.1);
+    line-height: 1.2;
+  }
+
+  nav button .nav-emoji {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+  }
+
+  nav button.active {
+    background: var(--rosa);
+    border-color: var(--acento);
+    color: var(--tinta);
+    box-shadow: 0 4px 12px rgba(232,135,154,0.3);
+    transform: translateY(-2px);
+  }
+
+  nav button:hover:not(.active) {
+    background: var(--rosita);
+    transform: translateY(-1px);
+  }
+
+  /* ===== SECCIONES ===== */
+  section {
+    display: none;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0.5rem 1.2rem 5rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.4s ease;
+  }
+
+  section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--tinta);
+    text-align: center;
+    margin-bottom: 0.3rem;
+    margin-top: 0.5rem;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--tinta2);
+    opacity: 0.7;
+    margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+
+  /* ===== CARTA DEL DÍA ===== */
+  .card-container {
+    perspective: 1000px;
+    height: 360px;
+    margin-bottom: 1rem;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .card.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .card-front {
+    background: linear-gradient(145deg, var(--rosa) 0%, var(--durazno) 100%);
+    border: 2px dashed rgba(255,255,255,0.6);
+    box-shadow: 0 8px 30px rgba(232,135,154,0.25);
+  }
+
+  .card-front-emoji {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .card-front h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--tinta);
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-front p {
+    font-size: 0.8rem;
+    color: var(--tinta2);
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  .card-back {
+    background: white;
+    transform: rotateY(180deg);
+    border-radius: 20px;
+    border: 2px solid var(--rosa);
+    box-shadow: 0 8px 30px rgba(232,135,154,0.2);
+    text-align: center;
+  }
+
+  .card-back-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 0.9rem;
+    color: var(--acento);
+    background: var(--rosita);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .card-back-emoji {
+    font-size: 3.2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .card-back-challenge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--tinta);
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-back-desc {
+    font-size: 0.85rem;
+    color: var(--tinta2);
+    line-height: 1.6;
+    font-style: italic;
+    padding: 0 0.5rem;
+  }
+
+  .card-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .refresh-btn {
+    background: var(--rosita);
+    border: 1.5px solid var(--rosa);
+    color: var(--tinta2);
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .refresh-btn:hover {
+    background: var(--rosa);
+    transform: scale(1.05);
+  }
+
+  .flip-hint {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--tinta2);
+    opacity: 0.5;
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  /* ===== RULETA ===== */
+  .wheel-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .wheel-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  canvas#wheelCanvas {
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px white, 0 0 0 6px var(--rosa), 0 8px 30px rgba(232,135,154,0.3);
+  }
+
+  .wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    border: 3px solid var(--acento);
+    z-index: 5;
+  }
+
+  .spin-btn {
+    background: linear-gradient(135deg, var(--acento), #d4607a);
+    color: white;
+    border: none;
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(232,135,154,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .spin-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 20px rgba(232,135,154,0.5); }
+  .spin-btn:active { transform: scale(0.98); }
+  .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .wheel-result {
+    background: white;
+    border: 2px solid var(--rosa);
+    border-radius: 16px;
+    padding: 1.3rem 1.5rem;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 4px 15px rgba(232,135,154,0.1);
+  }
+
+  .wheel-result p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--tinta);
+  }
+
+  .wheel-result .result-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ===== RETO ===== */
+  .reto-intro {
+    background: white;
+    border: 1.5px solid var(--lavanda);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--tinta2);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .reto-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .reto-person-btn {
+    background: white;
+    border: 2px solid var(--rosa);
+    border-radius: 16px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--tinta2);
+    box-shadow: 0 2px 8px rgba(232,135,154,0.1);
+  }
+
+  .reto-person-btn .person-emoji { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+  .reto-person-btn:hover { background: var(--rosita); transform: translateY(-2px); }
+  .reto-person-btn.selected { background: var(--lavanda); border-color: #9B8DC8; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(155,141,200,0.3); }
+
+  .reto-card {
+    background: white;
+    border: 2px solid var(--lavanda);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(155,141,200,0.15);
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .reto-card.visible { display: block; }
+
+  .reto-for {
+    font-family: 'Caveat', cursive;
+    font-size: 0.9rem;
+    color: #9B8DC8;
+    background: var(--lavanda);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .reto-emoji { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+
+  .reto-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--tinta);
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+  }
+
+  .reto-desc {
+    font-size: 0.83rem;
+    color: var(--tinta2);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .reto-new-btn {
+    background: var(--lavanda);
+    border: 1.5px solid #9B8DC8;
+    color: var(--tinta);
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reto-new-btn:hover { background: #C8BEE8; transform: scale(1.03); }
+
+  /* ===== REGISTRO ===== */
+  .registro-form {
+    background: white;
+    border: 1.5px solid var(--menta);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(124,175,158,0.1);
+  }
+
+  .registro-form h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--verde);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .emoji-picker {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+
+  .emoji-opt {
+    background: var(--arena);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .emoji-opt:hover { background: var(--rosita); }
+  .emoji-opt.selected { border-color: var(--acento); background: var(--rosita); transform: scale(1.1); }
+
+  .registro-input {
+    width: 100%;
+    background: var(--arena);
+    border: 1.5px solid rgba(124,175,158,0.3);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--tinta);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .registro-input:focus { border-color: var(--verde); }
+
+  .guardar-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--menta), #7BAF9E);
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tinta);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .guardar-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,175,158,0.4); }
+
+  .momentos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .momento-item {
+    background: white;
+    border: 1.5px solid var(--menta);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    box-shadow: 0 2px 8px rgba(124,175,158,0.1);
+    animation: fadeUp 0.3s ease;
+    position: relative;
+  }
+
+  .momento-emoji-big { font-size: 1.8rem; flex-shrink: 0; }
+
+  .momento-content { flex: 1; }
+
+  .momento-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--tinta);
+    line-height: 1.4;
+    margin-bottom: 0.3rem;
+  }
+
+  .momento-meta {
+    font-size: 0.72rem;
+    color: var(--tinta2);
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  .momento-delete {
+    background: none;
+    border: none;
+    color: var(--rosa);
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .momento-delete:hover { opacity: 1; }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--tinta2);
+    opacity: 0.5;
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  .empty-state span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--tinta2);
+    opacity: 0.4;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    header { padding: 2rem 1rem 1rem; }
+    nav { gap: 0.3rem; }
+    nav button { font-size: 0.82rem; padding: 0.6rem 0.2rem; }
+    nav button .nav-emoji { font-size: 1.15rem; }
+    section { padding: 0.5rem 0.9rem 4rem; }
+    .card-container { height: 320px; }
+    .wheel-container { width: 250px; height: 250px; }
+    canvas#wheelCanvas { width: 250px !important; height: 250px !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="hearts-row">♡ ♡ ♡</p>
+  <h1>Ari <span class="plus">+</span> Ire <span class="heart">♥</span></h1>
+  <p class="header-sub">un jueguito para los dos, para siempre</p>
+  <div class="header-divider"><span>✿</span></div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('carta', this)">
+    <span class="nav-emoji">🃏</span>Misión
+  </button>
+  <button onclick="showSection('ruleta', this)">
+    <span class="nav-emoji">🎡</span>Ruleta
+  </button>
+  <button onclick="showSection('reto', this)">
+    <span class="nav-emoji">🎯</span>Reto
+  </button>
+  <button onclick="showSection('registro', this)">
+    <span class="nav-emoji">📓</span>Diario
+  </button>
+</nav>
+
+<!-- ===== CARTA ===== -->
+<section id="carta" class="active">
+  <h2 class="section-title">Misión del día</h2>
+  <p class="section-sub">Una cosita para hacer juntos hoy ☁️</p>
+
+  <div class="card-container">
+    <div class="card" id="mainCard" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="card-front-emoji">🐱</div>
+        <h3>¿Qué hacemos hoy?</h3>
+        <p>tocá para descubrir tu misión</p>
+      </div>
+      <div class="card-face card-back">
+        <span class="card-back-tag" id="cardTag">misión de hoy</span>
+        <span class="card-back-emoji" id="cardEmoji">🌊</span>
+        <p class="card-back-challenge" id="cardChallenge">Tu misión</p>
+        <p class="card-back-desc" id="cardDesc">descripción</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-refresh">
+    <button class="refresh-btn" onclick="newCard()">✦ otra misión</button>
+  </div>
+  <p class="flip-hint">tocá la carta para ver la misión</p>
+</section>
+
+<!-- ===== RULETA ===== -->
+<section id="ruleta">
+  <h2 class="section-title">Ruleta de planes</h2>
+  <p class="section-sub">Girá y eso hacen hoy, sin excusas 🌀</p>
+
+  <div class="wheel-wrapper">
+    <div class="wheel-container">
+      <div class="wheel-pointer">🌸</div>
+      <canvas id="wheelCanvas" width="280" height="280"></canvas>
+      <div class="wheel-center"></div>
+    </div>
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">¡Girar!</button>
+    <div class="wheel-result" id="wheelResult">
+      <p style="opacity:0.4; font-size:0.95rem;">girá y descubrí el plan...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RETO ===== -->
+<section id="reto">
+  <h2 class="section-title">Reto del otro</h2>
+  <p class="section-sub">Elegí para quién es el reto 👇</p>
+
+  <p class="reto-intro">Cada uno le propone algo al otro. ¡El que saca el reto tiene que cumplirlo!</p>
+
+  <div class="reto-selector">
+    <button class="reto-person-btn" onclick="selectPerson('ari', this)">
+      <span class="person-emoji">🧔</span>
+      Reto para Ari
+    </button>
+    <button class="reto-person-btn" onclick="selectPerson('ire', this)">
+      <span class="person-emoji">👩</span>
+      Reto para Ire
+    </button>
+  </div>
+
+  <div class="reto-card" id="retoCard">
+    <span class="reto-for" id="retoFor">para Ari</span>
+    <span class="reto-emoji" id="retoEmoji">🎮</span>
+    <p class="reto-text" id="retoText">tu reto</p>
+    <p class="reto-desc" id="retoDesc">descripción</p>
+    <button class="reto-new-btn" onclick="newReto()">✦ otro reto</button>
+  </div>
+</section>
+
+<!-- ===== REGISTRO ===== -->
+<section id="registro">
+  <h2 class="section-title">Diario de momentos</h2>
+  <p class="section-sub">Guardá las cositas lindas del día 🌿</p>
+
+  <div class="registro-form">
+    <h3>✦ nuevo momento</h3>
+    <div class="emoji-picker" id="emojiPicker"></div>
+    <textarea class="registro-input" id="momentoInput" rows="2" placeholder="¿Qué lindo pasó hoy?"></textarea>
+    <button class="guardar-btn" onclick="guardarMomento()">Guardar momento ♡</button>
+  </div>
+
+  <div class="momentos-lista" id="momentosLista"></div>
+</section>
+
+<footer>hecho con amor para Ari + Ire ♡ Alicante</footer>
+
+<script>
+// ===== DATOS =====
+const misionesData = [
+  { emoji: "🌊", challenge: "Ir a ver el mar", desc: "Aunque sea 10 minutos. Pararse frente al mar y respirar juntos sin el teléfono." },
+  { emoji: "🛴", challenge: "Vuelta en patinete", desc: "Una vuelta random sin destino fijo. A ver a dónde los lleva el camino." },
+  { emoji: "🐱", challenge: "Fotos del gato", desc: "Hacer una sesión de fotos al gato. El mejor fotógrafo elige la foto del día." },
+  { emoji: "🍳", challenge: "Cocinen algo nuevo", desc: "Elegir una receta que nunca hayan hecho y cocinarla juntos esta noche." },
+  { emoji: "🎮", challenge: "Torneo de videojuegos", desc: "Eligen un juego, van al mejor de 3. El ganador elige la película de la noche." },
+  { emoji: "☕", challenge: "Café y paseo", desc: "Salir a caminar sin rumbo, con un café en la mano y sin apuro." },
+  { emoji: "🛍️", challenge: "Compra misteriosa", desc: "Cada uno le compra al otro algo que cueste menos de 5€. Pueden ser boludeces de todo tipo." },
+  { emoji: "📦", challenge: "Pedido sorpresa", desc: "Buscar una boludez divertida en AliExpress o similar y pedirla. El que la elige no dice qué es hasta que llega." },
+  { emoji: "🌅", challenge: "Ver el atardecer", desc: "Buscar un lugar lindo en Alicante para ver cómo se pone el sol juntos." },
+  { emoji: "📸", challenge: "Foto del día", desc: "Cada uno saca UNA foto de algo que le llamó la atención hoy. Después se muestran y explican." },
+  { emoji: "🍦", challenge: "Heladería random", desc: "Ir a por un helado. El sabor lo elige el otro, sin opinar." },
+  { emoji: "🗺️", challenge: "Barrio nuevo", desc: "Ir a un rincón de Alicante que nunca hayan explorado juntos. Puede ser a 5 minutos de casa." },
+  { emoji: "🎵", challenge: "Playlist compartida", desc: "Cada uno pone 5 canciones que representen cómo se siente hoy. La escuchan juntos." },
+  { emoji: "🧸", challenge: "Regalito inesperado", desc: "Prepararle al otro una sorpresita sin gastar plata — puede ser una nota, un dibujo, un snack favorito." },
+  { emoji: "🌿", challenge: "Paseo sin teléfono", desc: "Media hora de paseo a donde sea, pero sin sacar el teléfono. Solo mirar y hablar." },
+];
+
+const ruletaPlanes = [
+  { text: "Playa o paseo por la costa", emoji: "🏖️" },
+  { text: "Cocinar juntos en casa", emoji: "🍳" },
+  { text: "Tarde de videojuegos", emoji: "🎮" },
+  { text: "Paseo en patinete", emoji: "🛴" },
+  { text: "Ir al Corte Inglés a mirar boludeces", emoji: "🛍️" },
+  { text: "Peli o serie nueva esta noche", emoji: "🎬" },
+  { text: "Café y paseo por el centro", emoji: "☕" },
+  { text: "Pedir algo raro en AliExpress", emoji: "📦" },
+];
+
+const retosAri = [
+  { emoji: "💃", text: "Bailar 1 minuto", desc: "Ire elige la canción. Sin excusas, sin vergüenza." },
+  { emoji: "🍳", text: "Cocinar el desayuno mañana", desc: "El desayuno completo, con huevos y todo. Ire descansa." },
+  { emoji: "📸", text: "Foto de pareja hoy", desc: "La que sea pero con buena onda. Ire la elige de las que saque." },
+  { emoji: "🐱", text: "Hablarle al gato 2 minutos seguidos", desc: "Contarle cómo estuvo el día. Con detalles." },
+  { emoji: "🎮", text: "Dejar ganar a Ire en un juego", desc: "Sin hacer trampa, o sea, jugando mal a propósito. Es un arte." },
+  { emoji: "💌", text: "Mandarle un audio de voz", desc: "Contarle algo lindo que piensa de Ire. Nada de texto, tiene que ser audio." },
+  { emoji: "🛴", text: "Planear el próximo mini viaje", desc: "Buscar un lugar a menos de 2hs de Alicante para ir algún fin de semana." },
+];
+
+const retosIre = [
+  { emoji: "🍽️", text: "Elegir el restaurante esta semana", desc: "Sin dar mil vueltas. El primero que suene bien, ese es." },
+  { emoji: "🐱", text: "Hacerle una foto artística al gato", desc: "Con buena luz, buena pose. Ari es el jurado." },
+  { emoji: "🎵", text: "Cantar una canción entera", desc: "La que sea, pero entera. Ari acompaña si quiere." },
+  { emoji: "🛍️", text: "Comprar algo inútil pero adorable", desc: "Puede ser una cosita de 2€. Tiene que traerle alegría." },
+  { emoji: "✉️", text: "Escribirle una nota a Ari", desc: "A mano o digital, pero algo lindo y de verdad." },
+  { emoji: "🎮", text: "Aprender un juego que le guste a Ari", desc: "Un nivel, un modo, lo que sea. Intentarlo con ganas." },
+  { emoji: "🌅", text: "Proponer un plan para el finde", desc: "Ella elige, ella organiza. Ari solo tiene que aparecer." },
+];
+
+// ===== CARTA =====
+let cardVisible = false;
+let lastCardIndex = -1;
+
+function getRandomCard() {
+  let idx;
+  do { idx = Math.floor(Math.random() * misionesData.length); }
+  while (idx === lastCardIndex && misionesData.length > 1);
+  lastCardIndex = idx;
+  return misionesData[idx];
+}
+
+function flipCard() {
+  const card = document.getElementById('mainCard');
+  if (!cardVisible) {
+    const m = getRandomCard();
+    document.getElementById('cardEmoji').textContent = m.emoji;
+    document.getElementById('cardChallenge').textContent = m.challenge;
+    document.getElementById('cardDesc').textContent = m.desc;
+    card.classList.add('flipped');
+    cardVisible = true;
+  } else {
+    card.classList.remove('flipped');
+    cardVisible = false;
+  }
+}
+
+function newCard() {
+  const card = document.getElementById('mainCard');
+  card.classList.remove('flipped');
+  cardVisible = false;
+  setTimeout(() => {
+    const m = getRandomCard();
+    document.getElementById('cardEmoji').textContent = m.emoji;
+    document.getElementById('cardChallenge').textContent = m.challenge;
+    document.getElementById('cardDesc').textContent = m.desc;
+    card.classList.add('flipped');
+    cardVisible = true;
+  }, 400);
+}
+
+// ===== RULETA =====
+const WCOLORS = ['#F2C4CE','#C4E0D8','#D8CEF0','#F7D9C4','#FAE8EC','#C4E0D8','#D8CEF0','#F2C4CE'];
+let spinning = false;
+let currentAngle = 0;
+
+function getWheelSize() {
+  return window.innerWidth <= 480 ? 250 : 280;
+}
+
+function initWheel() {
+  const size = getWheelSize();
+  const canvas = document.getElementById('wheelCanvas');
+  canvas.width = size;
+  canvas.height = size;
+  canvas.parentElement.style.width = size + 'px';
+  canvas.parentElement.style.height = size + 'px';
+  drawWheel(currentAngle);
+}
+
+function drawWheel(angle) {
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  const cx = size/2, cy = size/2, r = size/2 - 2;
+  const slices = ruletaPlanes.length;
+  const sliceAngle = (2 * Math.PI) / slices;
+
+  ctx.clearRect(0, 0, size, size);
+
+  for (let i = 0; i < slices; i++) {
+    const start = angle + i * sliceAngle;
+    const end = start + sliceAngle;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = WCOLORS[i % WCOLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + sliceAngle / 2);
+    ctx.font = `${Math.floor(size * 0.065)}px serif`;
+    ctx.textAlign = 'right';
+    ctx.fillText(ruletaPlanes[i].emoji, r - 10, 6);
+    ctx.restore();
+  }
+}
+
+function spinWheel() {
+  if (spinning) return;
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('wheelResult').innerHTML = '<p style="opacity:0.4">girando...</p>';
+
+  const extraSpins = (5 + Math.floor(Math.random() * 5)) * 2 * Math.PI;
+  const target = currentAngle + extraSpins + Math.random() * 2 * Math.PI;
+  const duration = 3500;
+  const start = performance.now();
+  const startAngle = currentAngle;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4);
+    currentAngle = startAngle + (target - startAngle) * ease;
+    drawWheel(currentAngle);
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      currentAngle = target;
+      spinning = false;
+      document.getElementById('spinBtn').disabled = false;
+      showWheelResult();
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function showWheelResult() {
+  const slices = ruletaPlanes.length;
+  const sliceAngle = (2 * Math.PI) / slices;
+  const normalized = ((-currentAngle - Math.PI / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const index = Math.floor(normalized / sliceAngle) % slices;
+  const result = ruletaPlanes[index];
+  document.getElementById('wheelResult').innerHTML = `
+    <div>
+      <span class="result-emoji">${result.emoji}</span>
+      <p>${result.text}</p>
+    </div>`;
+}
+
+// ===== RETO =====
+let currentPerson = null;
+let lastRetoIdx = { ari: -1, ire: -1 };
+
+function selectPerson(person, btn) {
+  currentPerson = person;
+  document.querySelectorAll('.reto-person-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  showReto(person);
+}
+
+function showReto(person) {
+  const pool = person === 'ari' ? retosAri : retosIre;
+  let idx;
+  do { idx = Math.floor(Math.random() * pool.length); }
+  while (idx === lastRetoIdx[person] && pool.length > 1);
+  lastRetoIdx[person] = idx;
+  const reto = pool[idx];
+
+  document.getElementById('retoFor').textContent = `para ${person === 'ari' ? 'Ari 🧔' : 'Ire 👩'}`;
+  document.getElementById('retoEmoji').textContent = reto.emoji;
+  document.getElementById('retoText').textContent = reto.text;
+  document.getElementById('retoDesc').textContent = reto.desc;
+  document.getElementById('retoCard').classList.add('visible');
+}
+
+function newReto() {
+  if (currentPerson) showReto(currentPerson);
+}
+
+// ===== REGISTRO =====
+const EMOJIS = ['🌊','🐱','☀️','🌿','🍦','🎮','🛴','☕','🌸','💛','🌙','📸','🎵','🍳','✨'];
+let selectedEmoji = EMOJIS[0];
+let momentos = [];
+
+function initEmojis() {
+  const picker = document.getElementById('emojiPicker');
+  EMOJIS.forEach((e, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'emoji-opt' + (i === 0 ? ' selected' : '');
+    btn.textContent = e;
+    btn.onclick = () => {
+      document.querySelectorAll('.emoji-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedEmoji = e;
+    };
+    picker.appendChild(btn);
+  });
+}
+
+function loadMomentos() {
+  try {
+    const saved = localStorage.getItem('ari_ire_momentos');
+    if (saved) momentos = JSON.parse(saved);
+  } catch(e) {}
+  renderMomentos();
+}
+
+function saveMomentos() {
+  try { localStorage.setItem('ari_ire_momentos', JSON.stringify(momentos)); } catch(e) {}
+}
+
+function guardarMomento() {
+  const input = document.getElementById('momentoInput');
+  const text = input.value.trim();
+  if (!text) { input.focus(); return; }
+
+  const now = new Date();
+  const fecha = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  momentos.unshift({ emoji: selectedEmoji, text, fecha, id: Date.now() });
+  saveMomentos();
+  renderMomentos();
+  input.value = '';
+}
+
+function renderMomentos() {
+  const lista = document.getElementById('momentosLista');
+  if (momentos.length === 0) {
+    lista.innerHTML = '<div class="empty-state"><span>📓</span>Todavía no hay momentos guardados.<br>¡Empezá hoy!</div>';
+    return;
+  }
+  lista.innerHTML = momentos.map(m => `
+    <div class="momento-item">
+      <span class="momento-emoji-big">${m.emoji}</span>
+      <div class="momento-content">
+        <p class="momento-text">${m.text}</p>
+        <p class="momento-meta">${m.fecha}</p>
+      </div>
+      <button class="momento-delete" onclick="deleteMomento(${m.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function deleteMomento(id) {
+  momentos = momentos.filter(m => m.id !== id);
+  saveMomentos();
+  renderMomentos();
+}
+
+// ===== NAV =====
+function showSection(id, btn) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== INIT =====
+initEmojis();
+loadMomentos();
+initWheel();
+window.addEventListener('resize', initWheel);
+</script>
+</body>
+</html>
